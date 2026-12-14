@@ -72,6 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
     target.style.background = `url('${pfImg.src}')`;
   }
 
+  const clrDtaSpan = $("span[data-dts]");
+  if (clrDtaSpan) {
+    clrDtaSpan.remove();
+  }
+
   // ===== NON-CLAIMED PROFILE HANDLER =====
   function checkClaimed() {
     const pBody = $("#postBody");
@@ -82,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pBody && !pBody.classList.contains("verified-profile")) {
       const promo = $("#NonClaimPromo");
       if (promo) promo.style.display = "block";
-      if (nickname) nickname.textContent = "NOT CLAIMED";
+      // if (nickname) nickname.textContent = "NOT VERIFIED";
 
       [".artist_rmve", ".artist__code", ".artist__sinfo", ".artist__link"].forEach((sel) => {
         $$(sel).forEach((el) => el.remove());
@@ -92,11 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
         headCover.style.background = "url(https://cdn.jsdelivr.net/gh/mvrec/serve.artists.dev@master/assets/img/mix_vibe_artists_share.webp)";
     } else {
       if (vTogle) vTogle.classList.remove("hidden");
-      if (profileEle){
-         const pImg = profileEle.querySelector("img");
-         const pImageSrc = pImg?.src || "";
-         const pImageAlt = pImg?.alt || "Profile";
-         profileEle.outerHTML = `
+      if (profileEle) {
+        const pImg = profileEle.querySelector("img");
+        const pImageSrc = pImg?.src || "";
+        const pImageAlt = pImg?.alt || "Profile";
+        profileEle.outerHTML = `
 <div id="profile-dp" class="relative shrink-0 w-[200px] h-[200px] group [perspective:1000px] cursor-pointer">
     <div class="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
         <!-- Front Side -->
@@ -115,10 +120,10 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 </div>`;
       }
-        // profileEle.insertAdjacentHTML(
-        //   "beforeend",
-        //   `<div class="verified absolute bottom-2 right-2 p-1 rounded-full shadow-lg"><img alt="Verified Badge" class="w-7 h-7" src="https://cdn.jsdelivr.net/gh/mvrec/files.mvr.dev@master/img/svg/vfyd.svg"></div>`
-        // );
+      // profileEle.insertAdjacentHTML(
+      //   "beforeend",
+      //   `<div class="verified absolute bottom-2 right-2 p-1 rounded-full shadow-lg"><img alt="Verified Badge" class="w-7 h-7" src="https://cdn.jsdelivr.net/gh/mvrec/files.mvr.dev@master/img/svg/vfyd.svg"></div>`
+      // );
     }
   }
   checkClaimed();
@@ -218,9 +223,8 @@ document.addEventListener("DOMContentLoaded", () => {
         a.innerHTML = `
         <div class="w-full aspect-video rounded-lg overflow-hidden relative shadow-xl mb-3 bg-neutral-800 flex items-center justify-center">
           <img class="plyst-thumb w-full h-full object-cover object-center transition duration-300 group-hover:opacity-80" src="" alt="Thumbnail">
-          ${
-            isShort
-              ? `<span class="absolute top-2 left-2 bg-red-600/90 text-white text-xs font-medium px-2 py-0.5 rounded">SHORTS</span><svg class="absolute w-10 h-10 text-brand-500 opacity-80 group-hover:opacity-100 transition duration-300" viewBox="0 0 98.94 122.88" style="enable-background:new 0 0 98.94 122.88">
+          ${isShort
+            ? `<span class="absolute top-2 left-2 bg-red-600/90 text-white text-xs font-medium px-2 py-0.5 rounded">SHORTS</span><svg class="absolute w-10 h-10 text-brand-500 opacity-80 group-hover:opacity-100 transition duration-300" viewBox="0 0 98.94 122.88" style="enable-background:new 0 0 98.94 122.88">
 	<path d="M63.49 2.71c11.59-6.04 25.94-1.64 32.04 9.83 6.1 11.47 1.65 25.66-9.94 31.7l-9.53 5.01c8.21.3 16.04 4.81 20.14 12.52 6.1 11.47 1.66 25.66-9.94 31.7l-50.82 26.7c-11.59 6.04-25.94 1.64-32.04-9.83-6.1-11.47-1.65-25.66 9.94-31.7l9.53-5.01c-8.21-.3-16.04-4.81-20.14-12.52-6.1-11.47-1.65-25.66 9.94-31.7l50.82-26.7zM36.06 42.53l30.76 18.99-30.76 18.9V42.53z" fill="#f40407"></path>
 	<path d="M36.06,42.53 V 80.42 L 66.82,61.52Z" fill="#fff"></path>
 </svg>` : `<svg class="absolute w-10 h-10 text-brand-500 opacity-80 group-hover:opacity-100 transition duration-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" fill="red"></path></svg>`
